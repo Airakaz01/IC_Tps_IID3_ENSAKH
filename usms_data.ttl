@@ -1,0 +1,45 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix usms: <http://usms.ma/ontologie#> .
+
+usms:Boulidam_Abdellah a usms:Etudiant ;
+    rdfs:label "BOULIDAM Abdellah" ;
+    usms:etudieA usms:ENSA_Khouribga .
+
+usms:Boumlik_Youness a usms:Etudiant ;
+    rdfs:label "BOUMLIK Youness" ;
+    usms:etudieA usms:ENSA_Khouribga .
+
+usms:El_Houari_Zakaria a usms:Etudiant ;
+    rdfs:label "EL HOUARI Zakaria" ;
+    usms:etudieA usms:ENSA_Khouribga .
+
+usms:Prof_Nidal a usms:Professeur ;
+    rdfs:label "Prof. Nidal" ;
+    usms:enseigneA usms:ENSA_Khouribga .
+
+usms:appartientA a owl:ObjectProperty ;
+    rdfs:domain usms:Ecole ;
+    rdfs:range usms:Universite .
+
+usms:enseigneA a owl:ObjectProperty ;
+    rdfs:domain usms:Professeur ;
+    rdfs:range usms:Ecole .
+
+usms:etudieA a owl:ObjectProperty ;
+    rdfs:domain usms:Etudiant ;
+    rdfs:range usms:Ecole .
+
+usms:Universite a owl:Class .
+
+usms:Personne a owl:Class .
+
+usms:Ecole a owl:Class .
+
+usms:Professeur a owl:Class ;
+    rdfs:subClassOf usms:Personne .
+
+usms:Etudiant a owl:Class ;
+    rdfs:subClassOf usms:Personne ;
+    owl:disjointWith usms:Professeur .
+
